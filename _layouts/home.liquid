@@ -1,7 +1,17 @@
 ---
 layout: default
 ---
-<div class="post personal-home">
+{% assign is_home = false %}
+{% if page.permalink == '/' %}
+  {% assign is_home = true %}
+  <script>
+    // Writings used to live on this page; keep old #writing links working.
+    if (/^#writing(-|$)/.test(location.hash)) {
+      location.replace("{{ '/writing/' | relative_url }}" + location.hash);
+    }
+  </script>
+{% endif %}
+<div class="post personal-home{% if is_home %} is-home{% endif %}">
   <header class="post-header">
     {% if page.back_url %}
       <a class="back-link" href="{{ page.back_url | relative_url }}"
@@ -12,17 +22,34 @@ layout: default
     {% if page.description %}
       <p class="page-description">{{ page.description | escape }}</p>
     {% endif %}
-    {% if page.permalink == '/' %}
-      <div class="contact-links" aria-label="Contact">
-        <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
-        <a href="https://github.com/{{ site.data.socials.github_username }}"
-          >github / {{ site.data.socials.github_username -}}
-        </a>
-      </div>
-    {% endif %}
   </header>
-  <article>{{ content }}</article>
-  {% if page.permalink == '/' %}
-    {% include writing.liquid %}
+  {% if is_home %}
+    {% assign socials = site.data.socials %}
+    <aside class="profile-card" aria-label="Photo and contact">
+      <img
+        src="{{ '/assets/img/profile.jpg' | relative_url }}"
+        width="750"
+        height="1000"
+        alt="Portrait at dusk, leaning on a wall above a wide view of city lights"
+      >
+      <div class="contact-links">
+        <a href="mailto:{{ socials.email }}">{{ socials.email }}</a>
+        <a href="https://github.com/{{ socials.github_username }}">github / {{ socials.github_username }}</a>
+        <a href="{{ socials.lesswrong.url }}">lesswrong / {{ socials.lesswrong.url | split: '/' | last }}</a>
+        <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}/">linkedin</a>
+      </div>
+    </aside>
   {% endif %}
+  <article>
+    {{ content }}
+    {% if is_home %}
+      <section class="profile-section" aria-labelledby="writings-link">
+        <h2 id="writings-link"><a href="{{ '/writing/' | relative_url }}">Writings &rarr;</a></h2>
+        <div class="section-content writing-shortcuts">
+          <a href="{{ '/writing/?tag=technical' | relative_url }}">Technical</a>
+          <a href="{{ '/writing/?tag=general' | relative_url }}">General</a>
+        </div>
+      </section>
+    {% endif %}
+  </article>
 </div>

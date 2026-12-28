@@ -1,75 +1,106 @@
 {% assign writings = site.posts | sort: 'date' | reverse %}
 {% assign indexed_posts = writings | where_exp: 'post', "post.kind != 'note'" %}
-<section class="home-writing" aria-labelledby="writing">
-  <div class="writing-heading">
-    <h2 id="writing" tabindex="-1">Writings</h2>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS ↗</a>
+{% assign writing_tags = 'technical,general' | split: ',' %}
+<section class="writing-page" id="writing" aria-label="Writings">
+  <div class="writing-toolbar">
+    {% comment %} Revealed by writing.js, since filtering needs JavaScript. {% endcomment %}
+    <div class="writing-filters" role="group" aria-label="Show writings tagged" hidden>
+      <button type="button" data-filter="" aria-pressed="true">All</button>
+      {% for tag in writing_tags %}
+        <button type="button" data-filter="{{ tag }}" aria-pressed="false">{{ tag | capitalize }}</button>
+      {% endfor %}
+    </div>
+    <a class="writing-rss" href="{{ '/feed.xml' | relative_url }}">RSS ↗</a>
   </div>
+
+  {% if indexed_posts.size > 0 %}
+    <nav aria-label="Writings navigation">
+      <ol class="writing-tiles">
+        {% for post in indexed_posts %}
+          {% assign tag = post.tags | first | default: 'general' %}
+          <li data-tag="{{ tag | escape }}">
+            <a class="writing-tile" href="#writing-{{ post.slug }}">
+              {% include writing-image.liquid post=post %}
+              <span class="writing-tile-title">{{ post.title | escape }}</span>
+            </a>
+            <span class="writing-tile-meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+              <span class="writing-tag" data-tag-name="{{ tag | escape }}">{{ tag | escape }}</span>
+            </span>
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+  {% endif %}
+
   {% if writings.size > 0 %}
-    {% if indexed_posts.size > 0 %}
-      <nav class="writing-index" aria-label="Writings navigation">
+    <div class="writing-reader">
+      <nav class="writing-rail" aria-label="Reading position">
         <ol>
-          {% for post in indexed_posts %}
-            <li class="writing-entry">
-              <time class="writing-date" datetime="{{ post.date | date_to_xmlschema }}">
-                {{- post.date | date: '%b %-d, %Y' -}}
-              </time>
-              <a href="#writing-{{ post.slug }}">{{ post.title | escape }}</a>
+          {% for post in writings %}
+            {% assign tag = post.tags | first | default: 'general' %}
+            <li data-tag="{{ tag | escape }}">
+              <a href="#writing-{{ post.slug }}">
+                {% include writing-image.liquid post=post %}
+                <span class="writing-progress" aria-hidden="true"></span>
+                <span class="writing-rail-title">
+                  {%- if post.kind == 'note' -%}
+                    {{ post.date | date: '%b %-d, %-I:%M %p' }}
+                  {%- else -%}
+                    {{ post.title | escape }}
+                  {%- endif -%}
+                </span>
+              </a>
             </li>
           {% endfor %}
         </ol>
       </nav>
-    {% endif %}
-    {% for post in writings %}
-      <article
-        class="writing-article{% if post.kind == 'note' %} writing-note{% endif %}"
-        id="writing-{{ post.slug }}"
-        {% if post.kind == 'note' %}
-          aria-label="{{ post.date | date: '%B %-d, %Y, %-I:%M %p' }}"
-        {% else %}
-          aria-labelledby="writing-title-{{ post.slug }}"
-        {% endif %}
-      >
-        <header>
-          <div class="essay-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">
-              {{- post.date | date: '%B %-d, %Y' -}}
-              {% if post.kind == 'note' %} · {{ post.date | date: '%-I:%M %p' }}{% endif %}
-            </time>
-            <a href="{{ post.url | relative_url }}">
-              {%- if post.kind == 'note' %}Open note{% else %}Open article{% endif %} ↗</a
-            >
-            {% if post.source_url %}
-              <a href="{{ post.source_url | escape }}">Substack ↗</a>
+      <div class="writing-stream">
+        {% for post in writings %}
+          {% assign tag = post.tags | first | default: 'general' %}
+          <article
+            class="writing-article{% if post.kind == 'note' %} writing-note{% endif %}"
+            id="writing-{{ post.slug }}"
+            data-tag="{{ tag | escape }}"
+            {% if post.kind == 'note' %}
+              aria-label="{{ post.date | date: '%B %-d, %Y, %-I:%M %p' }}"
+            {% else %}
+              aria-labelledby="writing-title-{{ post.slug }}"
             {% endif %}
-          </div>
-          {% unless post.kind == 'note' %}
-            <h3 class="writing-title" id="writing-title-{{ post.slug }}">{{ post.title | escape }}</h3>
-          {% endunless %}
-          {% if post.pdf %}
-            <a href="{{ post.pdf | relative_url }}">Read the PDF &rarr;</a>
-          {% endif %}
-        </header>
-        <div class="essay-body">
-          {{
-            post.content
-            | replace: '<h3', '<h4'
-            | replace: '</h3>', '</h4>'
-            | replace: '<h2', '<h4'
-            | replace: '</h2>', '</h4>'
-          }}
-        </div>
-        <nav class="writing-article-nav" aria-label="Navigation after {{ post.title | escape }}">
-          <a href="#writing">&uarr; Writings</a>
-          {% unless forloop.last %}
-            {% assign next_index = forloop.index %}
-            {% assign older_post = writings[next_index] %}
-            <a href="#writing-{{ older_post.slug }}">Next: {{ older_post.title | escape }} &darr;</a>
-          {% endunless %}
-        </nav>
-      </article>
-    {% endfor %}
+          >
+            <header>
+              <div class="essay-meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">
+                  {{- post.date | date: '%B %-d, %Y' -}}
+                  {% if post.kind == 'note' %} · {{ post.date | date: '%-I:%M %p' }}{% endif %}
+                </time>
+                <span class="writing-tag" data-tag-name="{{ tag | escape }}">{{ tag | escape }}</span>
+                <a href="{{ post.url | relative_url }}">
+                  {%- if post.kind == 'note' %}Open note{% else %}Open article{% endif %} ↗</a
+                >
+                {% if post.source_url %}
+                  <a href="{{ post.source_url | escape }}">Substack ↗</a>
+                {% endif %}
+              </div>
+              {% unless post.kind == 'note' %}
+                <h2 class="writing-title" id="writing-title-{{ post.slug }}">{{ post.title | escape }}</h2>
+              {% endunless %}
+              {% if post.pdf %}
+                <a href="{{ post.pdf | relative_url }}">Read the PDF &rarr;</a>
+              {% endif %}
+            </header>
+            <div class="essay-body">
+              {{ post.content | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' }}
+            </div>
+            <nav class="writing-article-nav" aria-label="Navigation after {{ post.title | escape }}">
+              <a href="#main-content">&uarr; Writings</a>
+            </nav>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
   {% else %}
     <p class="writing-empty">No writings published yet.</p>
   {% endif %}
 </section>
+<script defer src="{{ '/assets/js/writing.js' | relative_url | bust_file_cache }}"></script>

@@ -1,0 +1,39 @@
+{%- comment -%}
+  Square image for one piece of writing. Uses `thumbnail` from the front matter;
+  without one, draws a pattern whose shapes and colors come from the title and date.
+{%- endcomment -%}
+{%- assign piece = include.post -%}
+{%- if piece.thumbnail -%}
+  <img
+    class="writing-image"
+    src="{{ piece.thumbnail | relative_url }}"
+    width="560"
+    height="560"
+    alt=""
+    decoding="async"
+  >
+{%- else -%}
+  {%- assign day = piece.date | date: '%-j' | plus: 0 -%}
+  {%- assign seed = piece.title | size | times: 31 | plus: day -%}
+  {%- assign palettes = '#efe0c9 #a04123 #e8aa79|#2b211a #e8aa79 #b89c80|#7d3820 #efe0c9 #e8aa79|#d9b48f #7d3820 #fbf5e9'
+    | split: '|'
+  -%}
+  {%- assign palette_index = seed | modulo: palettes.size -%}
+  {%- assign palette = palettes[palette_index] | split: ' ' -%}
+  {%- assign cx = seed | times: 53 | modulo: 360 | plus: 120 -%}
+  {%- assign cy = seed | times: 97 | modulo: 360 | plus: 120 -%}
+  <svg class="writing-image" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+    <rect width="600" height="600" fill="{{ palette[0] }}"></rect>
+    <g fill="none" stroke="{{ palette[2] }}" stroke-width="7">
+      {%- for ring in (1..11) -%}
+        <circle cx="{{ cx }}" cy="{{ cy }}" r="{{ ring | times: 58 }}"></circle>
+      {%- endfor -%}
+    </g>
+    <circle cx="{{ cx }}" cy="{{ cy }}" r="34" fill="{{ palette[1] }}"></circle>
+    {%- for dot in (1..5) -%}
+      {%- assign dx = seed | times: dot | times: 71 | modulo: 500 | plus: 50 -%}
+      {%- assign dy = seed | times: dot | times: 43 | modulo: 500 | plus: 50 -%}
+      <circle cx="{{ dx }}" cy="{{ dy }}" r="{{ dot | times: 3 | plus: 9 }}" fill="{{ palette[1] }}"></circle>
+    {%- endfor -%}
+  </svg>
+{%- endif -%}

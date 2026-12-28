@@ -193,65 +193,213 @@ footer a:hover {
   color: var(--global-text-color-light);
 }
 
-.home-writing {
-  margin-top: 3.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--global-divider-color);
+.is-home .profile-section {
+  display: block;
+  margin-top: 1.75rem;
 }
 
-.writing-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.writing-heading h2 {
-  margin: 0;
+.is-home .profile-section h2 {
+  margin-bottom: 0.5rem;
   font-size: 1.5rem;
-  font-weight: 500;
-  letter-spacing: -0.035em;
 }
 
-.writing-heading > a {
-  font-size: 0.875rem;
+.is-home .section-content p + p,
+.is-home .intro p + p {
+  margin-top: 0.9rem;
 }
 
-.writing-index {
-  margin-top: 1rem;
-  padding: 1rem 1.25rem;
+.profile-card {
+  padding: 0.6rem;
+  background: var(--global-card-bg-color);
   border: 1px solid var(--global-divider-color);
-  border-radius: 0.4rem;
+}
+
+.profile-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.profile-card .contact-links {
+  flex-direction: column;
+  margin: 0.7rem 0.2rem 0.2rem;
+}
+
+.writing-shortcuts {
+  display: flex;
+  gap: 1.25rem;
   font-size: 1rem;
 }
 
-.writing-index ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.writing-page [hidden] {
+  display: none !important;
 }
 
-.writing-entry {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 0.2rem 1.5rem;
-}
-
-.writing-entry + .writing-entry {
-  margin-top: 0.6rem;
-}
-
-.writing-date {
-  color: var(--global-text-color-light);
+.writing-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
   font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
 }
 
-.writing-article {
-  margin-top: 2.75rem;
+.writing-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.writing-filters button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--global-text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.writing-filters button:hover {
+  border-color: var(--global-theme-color);
+}
+
+.writing-filters button[aria-pressed="true"] {
+  border-color: var(--global-theme-color);
+  background: var(--global-theme-color);
+  color: var(--global-bg-color);
+}
+
+.writing-rss {
+  margin-left: auto;
+}
+
+.writing-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.writing-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem 1.1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.writing-tile {
+  display: block;
+}
+
+.writing-tile-title {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.writing-tile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.6rem;
+  margin-top: 0.25rem;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+
+.writing-tag {
+  color: var(--global-text-color-light);
+  font-style: italic;
+}
+
+.writing-tag[data-tag-name="technical"] {
+  color: var(--global-theme-color);
+}
+
+.writing-reader {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.writing-rail {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.writing-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.writing-rail ol {
+  margin: 0;
+  /* Lets the last image travel as far up the rail as the others. */
+  padding: 0 0 45vh;
+  list-style: none;
+}
+
+.writing-rail li + li {
+  margin-top: 1.25rem;
+}
+
+.writing-rail a {
+  display: block;
+  color: var(--global-text-color-light);
+}
+
+.writing-rail a:focus-visible {
+  outline-offset: -2px;
+}
+
+.writing-rail .writing-image {
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+
+.writing-rail a:hover .writing-image {
+  opacity: 0.75;
+}
+
+.writing-rail a[aria-current] .writing-image {
+  opacity: 1;
+}
+
+.writing-rail a[aria-current] {
+  color: var(--global-text-color);
+}
+
+.writing-progress {
+  display: block;
+  height: 3px;
+  background: var(--global-theme-color);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.writing-rail a[aria-current] .writing-progress {
+  transform: scaleX(var(--progress, 0));
+}
+
+.writing-rail-title {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
 }
 
 .writing-article + .writing-article {
+  margin-top: 2.75rem;
   padding-top: 2rem;
   border-top: 1px solid var(--global-divider-color);
 }
@@ -266,7 +414,6 @@ footer a:hover {
   overflow-wrap: anywhere;
 }
 
-#writing,
 .writing-article {
   scroll-margin-top: 1.5rem;
 }
@@ -279,10 +426,6 @@ footer a:hover {
   gap: 0.75rem 1.5rem;
   margin-top: 1.75rem;
   font-size: 0.875rem;
-}
-
-.writing-article-nav a:last-child {
-  max-width: 65%;
 }
 
 .essay-meta {
@@ -444,20 +587,55 @@ button:focus-visible {
     justify-content: flex-start;
   }
 
-  .home-writing {
-    margin-top: 2.5rem;
+  .writing-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .writing-index {
-    padding: 1rem;
+  .profile-card {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
   }
 
-  .writing-entry {
-    grid-template-columns: minmax(0, 1fr);
+  .profile-card .contact-links {
+    gap: 0.5rem;
+    margin: 0;
+  }
+}
+
+/* The reading rail needs room beside the text. */
+@media (max-width: 767px) {
+  .writing-reader {
+    display: block;
   }
 
-  .writing-article-nav a:last-child {
-    max-width: 100%;
+  .writing-rail {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) {
+  .is-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .is-home > .post-header {
+    grid-column: 1 / -1;
+  }
+
+  .is-home > article {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .is-home > .profile-card {
+    grid-column: 2;
+    grid-row: 2;
   }
 }
 
@@ -468,6 +646,10 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .writing-rail .writing-image {
+    transition: none;
+  }
+
   html.transition *,
   html.transition *::before,
   html.transition *::after {

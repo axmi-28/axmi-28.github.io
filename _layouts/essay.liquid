@@ -8,7 +8,7 @@ layout: default
       id="main-content" tabindex="-1"
     {% endif %}
   >
-    <a class="back-link" href="{{ '/' | relative_url }}#writing-{{ page.slug }}">&larr; Writings</a>
+    <a class="back-link" href="{{ '/writing/' | relative_url }}#writing-{{ page.slug }}">&larr; Writings</a>
     {% unless page.kind == 'note' %}
       <h1 class="post-title" id="main-content" tabindex="-1">{{ page.title | escape }}</h1>
     {% endunless %}
@@ -17,6 +17,14 @@ layout: default
         {{- page.date | date: '%B %-d, %Y' -}}
         {% if page.kind == 'note' %} · {{ page.date | date: '%-I:%M %p' }}{% endif %}
       </time>
+      {% assign tag = page.tags | first | default: 'general' %}
+      <a
+        class="writing-tag"
+        data-tag-name="{{ tag | escape }}"
+        href="{{ '/writing/' | relative_url }}?tag={{ tag | url_encode }}"
+      >
+        {{- tag | escape -}}
+      </a>
       {% if page.pdf %}
         <a href="{{ page.pdf | relative_url }}">Read the PDF &rarr;</a>
       {% endif %}
@@ -39,5 +47,5 @@ layout: default
       <a href="{{ page.next.url | relative_url }}">Newer: {{ page.next.title | escape }} &rarr;</a>
     {% endif %}
   </nav>
-  <a class="essay-back" href="{{ '/' | relative_url }}#writing-{{ page.slug }}">&larr; Writings</a>
+  <a class="essay-back" href="{{ '/writing/' | relative_url }}#writing-{{ page.slug }}">&larr; Writings</a>
 </div>
