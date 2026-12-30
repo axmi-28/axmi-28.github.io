@@ -78,6 +78,10 @@ For Word or Google Docs essays, either copy the text into Markdown or export a P
 - `tags: [technical]` or `tags: [general]` decides which filter shows a piece. Without a tag it counts as general. Link straight to one group with `/writing/?tag=technical`. To add another tag, extend `writing_tags` in `_includes/writing.liquid`.
 - `thumbnail: /assets/img/writing/your-image.jpg` sets the square image in the tiles and reading panel. Around 560×560 is enough; other shapes are cropped to the center. Without one, a pattern is generated from the title and date, so every piece always has an image.
 
+## Older essays
+
+Three essays from 2024–2025 were added from Andy's own documents. They show `date_label: "2024–2025"` in place of an exact date; `date` in those files is only a placeholder that sets their position in the reading order. Each one opens with a short label in `<div class="essay-label">` about when and how it was written. Use the same two pieces for any other undated essay.
+
 ## Images, code, and links
 
 Put images in `assets/img/` and reference them with alt text:

@@ -52,7 +52,7 @@ See [docs/CUSTOMIZING.md](docs/CUSTOMIZING.md) for how to make the site more dis
 
 Writing unfolds at **https://axmi-28.github.io/writing/**, newest first, with image tiles for full posts, a technical/general filter, and individual article and note pages. Copy `docs/templates/essay.md` into `_posts/YYYY-MM-DD-short-title.md`, replace its title and text, and change `published: false` to `published: true` when ready. Commit and push to publish; the writings page updates automatically. You can also upload PDFs and link them from a post.
 
-See **[docs/WRITING.md](docs/WRITING.md)** for the complete local/GitHub workflow, Markdown examples, PDF uploads, and draft previews. The four published articles and four brief notes from Andy’s Substack have been imported with their original publication timestamps, formatting, and images. See [docs/SUBSTACK-IMPORT.md](docs/SUBSTACK-IMPORT.md) for the source inventory.
+See **[docs/WRITING.md](docs/WRITING.md)** for the complete local/GitHub workflow, Markdown examples, PDF uploads, and draft previews. The four published articles and four brief notes from Andy’s Substack have been imported with their original publication timestamps, formatting, and images. See [docs/SUBSTACK-IMPORT.md](docs/SUBSTACK-IMPORT.md) for the source inventory. Three older essays from 2024–2025 are also included.
 
 ## GitHub Pages at your personal address
 

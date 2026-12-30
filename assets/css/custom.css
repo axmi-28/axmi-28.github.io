@@ -311,6 +311,10 @@ footer a:hover {
   font-size: 0.8rem;
 }
 
+.date-label {
+  color: var(--global-text-color-light);
+}
+
 .writing-tag {
   color: var(--global-text-color-light);
   font-style: italic;
@@ -516,6 +520,32 @@ footer a:hover {
   margin: 1rem 0;
   background: var(--global-code-bg-color);
   font-size: inherit;
+}
+
+.essay-label {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--global-theme-color);
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color-light);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.essay-label p {
+  margin: 0;
+}
+
+.essay-notes {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.essay-notes p {
+  margin-bottom: 0.6rem;
 }
 
 .writing-note > header {

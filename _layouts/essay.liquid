@@ -13,10 +13,14 @@ layout: default
       <h1 class="post-title" id="main-content" tabindex="-1">{{ page.title | escape }}</h1>
     {% endunless %}
     <div class="essay-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">
-        {{- page.date | date: '%B %-d, %Y' -}}
-        {% if page.kind == 'note' %} · {{ page.date | date: '%-I:%M %p' }}{% endif %}
-      </time>
+      {% if page.date_label %}
+        <span class="date-label">{{ page.date_label | escape }}</span>
+      {% else %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">
+          {{- page.date | date: '%B %-d, %Y' -}}
+          {% if page.kind == 'note' %} · {{ page.date | date: '%-I:%M %p' }}{% endif %}
+        </time>
+      {% endif %}
       {% assign tag = page.tags | first | default: 'general' %}
       <a
         class="writing-tag"

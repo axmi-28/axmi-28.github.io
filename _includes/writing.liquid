@@ -24,7 +24,11 @@
               <span class="writing-tile-title">{{ post.title | escape }}</span>
             </a>
             <span class="writing-tile-meta">
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+              {% if post.date_label %}
+                <span class="date-label">{{ post.date_label | escape }}</span>
+              {% else %}
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+              {% endif %}
               <span class="writing-tag" data-tag-name="{{ tag | escape }}">{{ tag | escape }}</span>
             </span>
           </li>
@@ -70,10 +74,14 @@
           >
             <header>
               <div class="essay-meta">
-                <time datetime="{{ post.date | date_to_xmlschema }}">
-                  {{- post.date | date: '%B %-d, %Y' -}}
-                  {% if post.kind == 'note' %} · {{ post.date | date: '%-I:%M %p' }}{% endif %}
-                </time>
+                {% if post.date_label %}
+                  <span class="date-label">{{ post.date_label | escape }}</span>
+                {% else %}
+                  <time datetime="{{ post.date | date_to_xmlschema }}">
+                    {{- post.date | date: '%B %-d, %Y' -}}
+                    {% if post.kind == 'note' %} · {{ post.date | date: '%-I:%M %p' }}{% endif %}
+                  </time>
+                {% endif %}
                 <span class="writing-tag" data-tag-name="{{ tag | escape }}">{{ tag | escape }}</span>
                 <a href="{{ post.url | relative_url }}">
                   {%- if post.kind == 'note' %}Open note{% else %}Open article{% endif %} ↗</a
