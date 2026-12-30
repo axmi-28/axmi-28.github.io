@@ -15,13 +15,14 @@ The article originally titled “Monitorability” is now displayed as “Miscal
 
 ## Brief notes
 
-The three original Notes on [@andystakk’s Activity feed](https://substack.com/@andystakk) were imported with their full text and emphasis. All were published on April 27, 2026 in Vancouver time:
+The four original Notes on [@andystakk’s Activity feed](https://substack.com/@andystakk) were imported with their full text and emphasis. Three were published on April 27, 2026 and one on December 29, 2026, in Vancouver time. In the December note, a link pasted twice in the original appears once.
 
-| Vancouver time | Original note                                                      | Original UTC timestamp   |
-| -------------- | ------------------------------------------------------------------ | ------------------------ |
-| 8:16 PM        | [Note 250271191](https://substack.com/@andystakk/note/c-250271191) | 2026-04-28T03:16:26.004Z |
-| 7:43 PM        | [Note 250271024](https://substack.com/@andystakk/note/c-250271024) | 2026-04-28T02:43:49.412Z |
-| 7:37 PM        | [Note 250256935](https://substack.com/@andystakk/note/c-250256935) | 2026-04-28T02:37:42.952Z |
+| Vancouver time  | Original note                                                      | Original UTC timestamp   |
+| --------------- | ------------------------------------------------------------------ | ------------------------ |
+| Dec 29, 7:36 PM | [Note 425827021](https://substack.com/@andystakk/note/c-425827021) | 2026-12-30T02:36:59.441Z |
+| Apr 27, 8:16 PM | [Note 250271191](https://substack.com/@andystakk/note/c-250271191) | 2026-04-28T03:16:26.004Z |
+| Apr 27, 7:43 PM | [Note 250271024](https://substack.com/@andystakk/note/c-250271024) | 2026-04-28T02:43:49.412Z |
+| Apr 27, 7:37 PM | [Note 250256935](https://substack.com/@andystakk/note/c-250256935) | 2026-04-28T02:37:42.952Z |
 
 Each note uses `kind: note` and a stable `/notes/2026/<id>/` permalink. Notes appear among the articles in the same newest-first stream; same-day notes are sorted by their exact original timestamps. They display their date and full text without a heading, on both the writings page and their individual pages. Only the four full articles appear in the tiles at the top.
 
